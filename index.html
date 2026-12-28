@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8">
+<title>Etáž: Sestup do klubu</title>
+<meta name="claude:search" content="Funkční ukázka úvodní stránky hudebního klubu. Při rolování se sjíždí od červeného neonu u vchodu po schodech do sálu, světla mění barvu a po stránce plují odlesky disco koule. Tmavý plakátový vzhled s velkými nadpisy, program, galerie, pronájem a kontakt.">
+<meta name="description" content="Etáž, kulturní hudební prostor v Ostravě, který se občas promění v klub. Program, galerie, pronájem a kontakt.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050308"><link rel="icon" href="data:,">
+<link rel="preload" as="image" type="image/webp" href="img/vchod-m.webp" media="(max-aspect-ratio:4/5)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="img/vchod-d.webp" media="not all and (max-aspect-ratio:4/5)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="f/anton-latin-400-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="f/anton-latin-ext-400-normal.woff2" crossorigin>
+<style>
+@font-face{font-family:Anton;src:url(f/anton-latin-ext-400-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F;font-display:swap}
+@font-face{font-family:Anton;src:url(f/anton-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Barlow;src:url(f/barlow-condensed-latin-ext-500-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F;font-weight:500;font-display:swap}
+@font-face{font-family:Barlow;src:url(f/barlow-condensed-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-weight:500;font-display:swap}
+:root{color-scheme:dark;--k:#050308;--w:#fff;--c:#ff2438;--g:max(7vw,22px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--k);scroll-snap-type:y proximity}
+@media(min-height:560px){html{scroll-snap-type:y mandatory}}html.kolo{scroll-snap-type:none}
+body{margin:0;background:var(--k);color:var(--w);font:500 17px/1.6 Barlow,"Arial Narrow",sans-serif;overflow-x:clip}
+#st{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;touch-action:pan-y}
+a{color:inherit}a:focus-visible,button:focus-visible,.gal:focus-visible{outline:3px solid #fff;outline-offset:3px}
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:26px;padding:14px var(--g) 30px;background:linear-gradient(#050308d0,#05030870 55%,transparent)}
+header img{width:84px;height:auto;opacity:0;transition:opacity .4s}header.on img{opacity:1}
+header nav{margin-left:auto;display:flex;gap:34px;overflow-x:auto;scrollbar-width:none;font-size:16px;letter-spacing:.03em}
+header nav a{text-decoration:none;padding:9px 0;white-space:nowrap;border-bottom:2px solid transparent}
+header nav a:hover,header nav a.tu{border-color:var(--c)}
+button{flex:none;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;padding:12px}
+button svg{display:block;width:15px;height:15px;margin:auto;fill:currentColor}
+main{position:relative;z-index:1;pointer-events:none;text-shadow:0 0 16px #050308,0 0 5px #050308,0 0 2px #050308}main a,main .gal{pointer-events:auto}
+section{position:relative;min-height:100vh;min-height:100svh;padding:76px var(--g) 64px;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0;text-transform:uppercase}
+h1{font-size:clamp(22px,2.3vw,34px);line-height:1.35;letter-spacing:.02em;max-width:17em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,54px);line-height:1.2;letter-spacing:.03em;white-space:nowrap;text-shadow:none}
+h2 span{display:inline-block;white-space:pre;will-change:transform}
+#vchod,#kontakt{justify-content:flex-end;padding-bottom:max(9vh,64px)}
+.uv p{margin:10px 0 0;font-size:17px;opacity:.9}
+ol{list-style:none;margin:44px 0 0;padding:0;max-width:640px}
+ol li{display:grid;grid-template-columns:6em 1fr auto;gap:0 20px;align-items:baseline;padding:20px 0;border-top:1px solid #ffffff40}ol li:last-child{border-bottom:1px solid #ffffff40}
+ol b{font:400 clamp(18px,1.5vw,22px)/1.3 Anton,Impact,sans-serif;letter-spacing:.03em}ol .d{opacity:.85}
+.tx{margin-top:32px;max-width:400px}.tx p{margin:0}.tx p+p{margin-top:16px}
+#cocka{position:fixed;left:0;top:0;z-index:2;pointer-events:none;visibility:hidden}
+main i{font-style:normal}
+#vid{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none}
+#galerie{padding-left:0;padding-right:0}#galerie h2{padding-left:var(--g)}
+.gal{display:flex;gap:clamp(20px,3.2vw,52px);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--g);padding:44px var(--g) 30px;align-items:flex-start;scrollbar-color:#fff #0000}
+.gal figure{margin:calc(var(--i)*22px) 0 0;flex:none;scroll-snap-align:start}figure img{display:block;height:clamp(150px,100svh - 365px,440px);width:auto;max-width:80vw;object-fit:cover}
+figcaption{font-size:13px;letter-spacing:.02em;padding-top:10px;opacity:.85}
+.bt{align-self:flex-start;display:inline-block;margin-top:28px;border:1px solid currentColor;color:#fff;text-decoration:none;font-size:16px;letter-spacing:.03em;padding:11px 24px;transition:background .2s,color .2s}.bt:hover{background:#fff;color:#000}
+#kontakt dl{display:grid;grid-template-columns:repeat(4,auto);gap:22px 60px;margin:36px 0 0;justify-content:start}dt{opacity:.75;font-size:14px}dd{margin:0;font-size:17px}
+.pz{margin:40px 0 0;font-size:14px;opacity:.75}
+#zd{position:fixed;z-index:4;right:var(--g);bottom:16px;font-size:13px;opacity:.85;margin:0;text-shadow:0 0 6px #000,0 0 2px #000;pointer-events:none}
+@media(max-width:760px){
+ header{padding:4px 6px 20px 16px;gap:4px}header img{display:none}header nav{gap:15px;margin:0;flex:1;font-size:15px;letter-spacing:0}
+ ol li{grid-template-columns:1fr auto;padding:16px 0}ol .n{grid-column:1/-1;grid-row:2}
+ .tx{max-width:300px}
+ #kontakt dl{grid-template-columns:1fr 1fr;gap:20px 24px}dd{font-size:16px}
+ .gal figure{margin-top:calc(var(--i)*12px)}figure img{height:clamp(150px,100svh - 330px,42vh)}}
+</style></head><body>
+<canvas id="st" aria-hidden="true"></canvas>
+<header><img src="img/logo.png" alt="Etáž" width="480" height="195"><nav aria-label="Hlavní menu"><a href="#program">Program</a><a href="#klub">O klubu</a><a href="#galerie">Galerie</a><a href="#pronajem">Pronájem</a><a href="#kontakt">Kontakt</a></nav>
+<button id="klid" aria-label="Zastavit pohyb" title="Zastavit pohyb"><svg viewBox="0 0 20 20"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button></header>
+<main>
+<section id="vchod"><div class="uv"><h1>Kulturní hudební prostor, který se občas promění v klub.</h1><p>Ostrava, nám. Dr. E. Beneše</p></div></section>
+<section id="program"><h2>Program</h2><ol>
+<li style="--i:0"><span class="d">čt 7. 1.</span><b class="n">Hospodský kvíz</b><span>19:00</span></li>
+<li style="--i:1"><span class="d">pá 22. 1.</span><b class="n">LOTTA</b><span></span></li>
+<li style="--i:2"><span class="d">pá 29. 1.</span><b class="n">ATEMOS w/ MODETECH</b><span>21:00, 150 Kč</span></li></ol></section>
+<section id="klub"><h2>O klubu</h2><div class="tx"><p>Koncerty, DJ sety, kvízy a další akce.</p><p>Muraly a neony v klubu vytvořili Adam Bláha a Michal Škapa. Otevřeno je podle programu.</p></div></section>
+<section id="galerie"><h2>Galerie</h2><div class="gal" tabindex="0" aria-label="Fotky z klubu"></div></section>
+<section id="pronajem"><h2>Pronájem</h2><div class="tx"><p>Prostor pro pořadatele, firmy i soukromé oslavy.</p><a class="bt" href="#kontakt">Napište nám</a></div></section>
+<section id="kontakt"><h2>Kontakt</h2><dl id="adresa"><div><dt>Adresa</dt><dd>nám. Dr. E. Beneše 284/3, Ostrava</dd></div><div><dt>E-mail a telefon</dt><dd>doplníme</dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/etazbar">etazbar</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/etaz_klub/">etaz_klub</a></dd></div></dl><p class="pz">Pracovní ukázka, texty nejsou konečné.</p></section>
+</main><video id="vid" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><canvas id="cocka" aria-hidden="true"></canvas><p id="zd"></p>
+<script>{
+const $=s=>document.querySelector(s),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
+$('.gal').innerHTML=[['g1',720,960,'DJ za pultem','Low End Culture'],['g2',1440,960,'Siluety na pódiu v modrém světle','@reverb_reverb'],['g3',1443,960,'Koncert v oranžovém světle','Full Moon, Anet Jursová'],['g4',720,960,'Živý set u LED stěny','@mechoz.official'],['g5',960,960,'Muraly a neonové lampiony','@neomidj'],['g6',1440,958,'Publikum při koncertu','@anetjursova'],['g7',764,960,'Ruka na gramofonu','@vanatur'],['g8',720,960,'Zpěvák nad publikem','@fullmoon_mag']].map(([f,w,h,a,z],i)=>`<figure style="--i:${i%4}"><img src="img/${f}.webp" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${a}"><figcaption>Foto: ${z}</figcaption></figure>`).join('');
+// nadpisy po písmenech: přijíždějí jako schody a srovnají se
+const hs=[...document.querySelectorAll('h2')].map(h=>{const t=h.textContent;h.setAttribute('aria-label',t);h.innerHTML=[...t].map(c=>`<span aria-hidden="true">${c}</span>`).join('');return{h,s:[...h.children]}});
+const cv=$('#st'),g=cv.getContext('2d',{alpha:false});
+let W=1,H=1,V=1,D=1,mx=1,y=scrollY,cas=0,stop=false,rot=0,vr=0,zap=-1; // zap = kdy se začal rozsvěcet neon, -1 = ještě ne
+// telefon na výšku dostane menší fotky; další scény se stahují až po úvodní a dekódují se mimo kreslení
+const maly=matchMedia('(max-aspect-ratio:4/5)').matches?'-m':'-d',cekaji=[];
+const stahni=i=>{i.src='img/'+i.n+maly+'.webp';const ok=()=>{i.ok=1;if(i===vchod)neonka(i);zmena=true;const d=cekaji.shift();if(d)stahni(d)};i.decode().then(ok,()=>i.complete&&i.naturalWidth?ok():i.onload=ok)};
+const nacti=n=>{const i=new Image();i.n=n;return i};
+const vchod=nacti('vchod');let zmena=true;
+// video scéna: stáhne se až při přiblížení, hraje jen když je vidět; do načtení ji zastoupí snímek. zab = konce záběrů a jejich zdroj
+const vi=$('#vid'),zab=[[2.8,'LTD & Lowcash'],[6.2,'Dan Haward, Supreme Raves'],[9.47,'Sjetylka'],[12.47,'LTD & Lowcash'],[15.47,'Dan Haward, Supreme Raves'],[17.5,'Sjetylka'],[99,'Dan Haward, Supreme Raves']];let vidi=false,plakat=null;vi.muted=true;
+// a, b = střed záběru a přiblížení na začátku a na konci scény; m = totéž pro telefon na výšku
+const S=[
+ {e:'#vchod',i:vchod,a:[.6,.31,1],b:[.42,.78,1.22],ma:[.645,.33,1.42],mb:[.42,.76,1.5],dim:.08,lesk:0,b1:'#ff2438',pal:['#ff3040','#ff6a4a'],z:'Zažít Ostravu jinak'},
+ {e:'#program',i:nacti('sal'),a:[.5,.62,1.2],b:[.5,.34,1],ma:[.5,.6,1.25],mb:[.62,.4,1.1],dim:.66,lesk:.7,b1:'#3fc8ff',pal:['#7fe0ff','#3d8bff','#b48cff']},
+ {e:'#klub',film:1,i:null,a:[.5,.5,1.06],b:[.5,.5,1],ma:[.5,.5,1.04],mb:[.5,.5,1],dim:.3,lesk:.8,b1:'#ff3b6b',pal:['#ff5a7a','#ff9a5a','#b46cff']},
+ {e:'#galerie',i:null,dim:0,lesk:1.25,b1:'#7d5cff',pal:['#5f8bff','#a06bff','#ff4f8f']},
+ {e:'#pronajem',i:nacti('pronajem'),a:[.35,.5,1.2],b:[.6,.45,1.02],ma:[.25,.5,1.05],mb:[.7,.5,1.05],dim:.55,lesk:.8,b1:'#e25cff',pal:['#ff6ad5','#b06bff','#ff7a6a'],z:'Sjetylka'},
+ {e:'#kontakt',i:vchod,a:[.42,.78,1.22],b:[.6,.31,1],ma:[.42,.76,1.5],mb:[.645,.33,1.42],dim:.08,lesk:0,b1:'#ff2438',pal:['#ff3040','#ff6a4a'],z:'Zažít Ostravu jinak'}];
+S.forEach(s=>{s.el=$(s.e);if(s.i&&s.i!==vchod)cekaji.push(s.i)});
+// výřez neonu s měkkým okrajem, zesiluje jeho světlo
+const N=[.42,.17,.46,.24],nc=document.createElement('canvas');
+function neonka(i){const w=nc.width=600,h=nc.height=Math.round(600*N[3]*i.height/(N[2]*i.width)),c=nc.getContext('2d');c.drawImage(i,N[0]*i.width,N[1]*i.height,N[2]*i.width,N[3]*i.height,0,0,w,h);
+ c.globalCompositeOperation='destination-in';c.setTransform(w/2,0,0,h/2,w/2,h/2);const r=c.createRadialGradient(0,0,.35,0,0,1);r.addColorStop(0,'#000');r.addColorStop(1,'#0000');c.fillStyle=r;c.fillRect(-1,-1,2,2)}
+// rozsvěcení: dva krátké pokusy, pak naplno; potom klidné dýchání
+const neon=()=>{if(stop)return 1;if(zap<0)zap=cas;const t=cas-zap;return t<.5?0:t<.62?.7:t<1.15?.05:t<1.3?.85:t<1.75?.12:t<2.1?mix(.4,1,(t-1.75)/.35):1};
+const mys={x:0,y:0,s:0,c:0};
+addEventListener('pointermove',e=>{mys.x=e.clientX;mys.y=e.clientY;mys.c=1;zmena=true},{passive:true});
+addEventListener('pointerdown',e=>{mys.x=e.clientX;mys.y=e.clientY;mys.c=1},{passive:true});
+for(const u of['pointerup','pointercancel'])addEventListener(u,e=>{if(e.pointerType!=='mouse')mys.c=0},{passive:true});
+document.addEventListener('mouseleave',()=>mys.c=0);
+// chromatická aberace kolem kurzoru: výřez se rozloží na červenou, zelenou a modrou, každá složka se jinak zvětší a posune ve směru pohybu
+const plat=()=>document.createElement('canvas').getContext('2d'),cA=plat(),cT=plat(),cO=plat(),lk=$('#cocka'),lg=lk.getContext('2d');
+let jak=1.5,Dm=2,pom=0,tp=0; // na pomalém zařízení se rozlišení čočky a pak i scény samo sníží
+const co={x:0,y:0,vx:0,vy:0,on:false};let slova=[],psana=new Set();
+{const w=document.createTreeWalker($('main'),NodeFilter.SHOW_TEXT),T=[];while(w.nextNode()){const n=w.currentNode;if(n.data.trim()&&!n.parentElement.closest('h2,figure'))T.push(n)}
+ for(const n of T){const f=document.createDocumentFragment();n.data.split(/(\s+)/).forEach(x=>{if(!x)return;if(!x.trim()){f.append(x);return}const i=document.createElement('i');i.textContent=x;f.append(i)});n.replaceWith(f)}}
+const pis=S.map(s=>[...s.el.querySelectorAll('h2 span,i')]);
+function rozklad(zdroj,r){ // zdroj(ctx) nakreslí výřez 2r × 2r do souřadnic 0..2r
+ const m=Math.min(D,jak),n=Math.ceil(2*r*m);for(const c of[cA,cT,cO])if(c.canvas.width!==n)c.canvas.width=c.canvas.height=n;
+ for(const c of[cA,cO]){c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,n,n)}
+ cA.setTransform(m,0,0,m,0,0);zdroj(cA);
+ const ox=(5+co.vx)*m,oy=co.vy*m;cO.globalCompositeOperation='lighter';
+ for(const[b,z,q]of[['#f00',1.055,1],['#0f0',1,0],['#00f',.945,-1]]){const v=n*z,x=(n-v)/2+ox*q,y=(n-v)/2+oy*q;
+  cT.globalCompositeOperation='copy';cT.drawImage(cA.canvas,x,y,v,v);cT.globalCompositeOperation='multiply';cT.fillStyle=b;cT.fillRect(0,0,n,n);cT.globalCompositeOperation='destination-in';cT.drawImage(cA.canvas,x,y,v,v);cO.drawImage(cT.canvas,0,0)}
+ const h=n/2,l=cO.createRadialGradient(h,h,h*.3,h,h,h*.78);l.addColorStop(0,`rgba(0,0,0,${mys.s})`);l.addColorStop(1,'#0000');cO.globalCompositeOperation='destination-in';cO.fillStyle=l;cO.fillRect(0,0,n,n);return cO.canvas}
+function aberace(n){
+ const zap2=mys.s>.02&&!stop;if(!zap2){if(co.on){co.on=false;lk.style.visibility='hidden';for(const e of psana)e.style.textShadow='';psana.clear()}return}
+ if(!co.on){co.on=true;co.x=mys.x;co.y=mys.y}
+ const px=co.x,py=co.y;co.x+=(mys.x-co.x)*.35;co.y+=(mys.y-co.y)*.35;const li=v=>Math.max(-16,Math.min(16,v));co.vx+=(li((co.x-px)*.8)-co.vx)*.25;co.vy+=(li((co.y-py)*.8)-co.vy)*.25;
+ const r=Math.round(cl(Math.min(W,H)*.3,120,270)),x=co.x-r,y0=co.y-r;
+ g.drawImage(rozklad(c=>c.drawImage(cv,x*D,y0*D,2*r*D,2*r*D,0,0,2*r,2*r),r),x,y0,2*r,2*r);
+ // fotky v galerii leží nad plátnem, mají proto vlastní čočku
+ let f=[];if(S[n].e==='#galerie')f=[...document.querySelectorAll('.gal img')].map(i=>[i,i.getBoundingClientRect()]).filter(([i,b])=>i.complete&&i.naturalWidth&&b.right>x&&b.left<x+2*r&&b.bottom>y0&&b.top<y0+2*r);
+ if(f.length){const o=rozklad(c=>{for(const[i,b]of f){const m=Math.max(b.width/i.naturalWidth,b.height/i.naturalHeight),w=b.width/m,h=b.height/m;c.drawImage(i,(i.naturalWidth-w)/2,(i.naturalHeight-h)/2,w,h,b.left-x,b.top-y0,b.width,b.height)}},r);
+  if(lk.width!==o.width){lk.width=lk.height=o.width}lk.style.width=lk.style.height=2*r+'px';lg.globalCompositeOperation='copy';lg.drawImage(o,0,0);lk.style.transform=`translate(${x}px,${y0}px)`;lk.style.visibility='visible'}else lk.style.visibility='hidden';
+ // písmena a slova: červený a tyrkysový okraj podle vzdálenosti od kurzoru
+ const M=pis[n].map(e=>{const b=e.getBoundingClientRect(),dx=Math.max(b.left-co.x,0,co.x-b.right),dy=Math.max(b.top-co.y,0,co.y-b.bottom);return[e,cl(1-Math.hypot(dx,dy)/(r*.75))*mys.s,b.height]});
+ for(const e of psana)if(!pis[n].includes(e)){e.style.textShadow='';psana.delete(e)}
+ for(const[e,k,h]of M){if(k<.03){if(psana.delete(e))e.style.textShadow='';continue}psana.add(e);const v=k*Math.min(1,h/60+.25),a=(v*(4+co.vx*.5)).toFixed(1),b=(v*co.vy*.5).toFixed(1);e.style.textShadow=`${a}px ${b}px 0 #ff1f3dd0,${-a}px ${-b}px 0 #19e3ffd0,0 0 10px #050308`}}
+function rozmer(){zmena=true;mx=document.documentElement.scrollHeight-innerHeight;W=innerWidth;H=cv.clientHeight||innerHeight;D=Math.min(devicePixelRatio||1,Dm,Math.sqrt(4.5e6/(W*H)));cv.width=W*D;cv.height=H*D;
+ for(const s of S){s.t=s.el.getBoundingClientRect().top+scrollY;s.v=s.el.offsetHeight}
+ V=S[0].v
+ for(const o of hs)o.t=o.h.getBoundingClientRect().top+scrollY;if(stop)kresli()}
+function scena(s,k){
+ const p=k===S.length-1?cl((y-s.t+V)/V):k?cl((y-s.t+V)/(V+s.v)):cl(y/s.v); // v klidu jsou prostřední scény v půlce pohybu
+ if(!s.i&&!s.film){const l=g.createLinearGradient(0,0,W,H);l.addColorStop(0,'#0c0a2a');l.addColorStop(.5,'#0a0510');l.addColorStop(1,'#2a0618');g.fillStyle=l;g.fillRect(0,0,W,H);return}
+ g.fillStyle='#050308';g.fillRect(0,0,W,H);const im=s.film?(vi.readyState>1&&vi.videoWidth?vi:plakat):s.i;if(!im||!(s.film?im===vi||im.naturalWidth:im.ok))return;
+ const mob=W/H<.8,A=mob?s.ma:s.a,B=mob?s.mb:s.b,q=ease(p),w=im.videoWidth||im.naturalWidth,h=im.videoHeight||im.naturalHeight,m=Math.max(W/w,H/h)*mix(A[2],B[2],q),
+  vx=W/m/w/2,vy=H/m/h/2,fx=cl(mix(A[0],B[0],q),vx,1-vx),fy=cl(mix(A[1],B[1],q),vy,1-vy),x=W/2-fx*w*m,yy=H/2-fy*h*m;
+ g.drawImage(im,x,yy,w*m,h*m);
+ if(s.i===vchod){const n=k?1:neon();if(n<1){g.fillStyle=`rgba(3,1,4,${.9*(1-n)})`;g.fillRect(0,0,W,H)}
+  const d=n*(.16+(stop?0:.14*Math.sin(cas*1.7)));if(d>.01){g.globalCompositeOperation='lighter';g.globalAlpha=d;g.drawImage(nc,x+N[0]*w*m,yy+N[1]*h*m,N[2]*w*m,N[3]*h*m);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+  // spodek pod textem ztmavit
+  const l=g.createLinearGradient(0,H*.45,0,H);l.addColorStop(0,'#05030800');l.addColorStop(1,'#050308d0');g.fillStyle=l;g.fillRect(0,H*.45,W,H*.55)}
+ if(s.film){const l=mob?g.createLinearGradient(0,H*.2,0,H*.9):g.createLinearGradient(0,0,W*.62,0),c='rgba(5,3,8,';if(mob){l.addColorStop(0,c+'0)');l.addColorStop(.3,c+'.6)');l.addColorStop(.65,c+'.6)');l.addColorStop(1,c+'0)')}else{l.addColorStop(0,c+'.72)');l.addColorStop(.45,c+'.55)');l.addColorStop(1,c+'0)')}g.fillStyle=l;g.fillRect(0,0,W,H)}
+ // světlo kolem ukazatele odkrývá scénu
+ if(s.dim){let f=`rgba(5,3,8,${s.dim})`;if(mys.s>.02){const r=g.createRadialGradient(mys.x,mys.y,0,mys.x,mys.y,Math.min(W,H)*.42);r.addColorStop(0,`rgba(5,3,8,${s.dim*(1-mys.s)})`);r.addColorStop(1,f);f=r}g.fillStyle=f;g.fillRect(0,0,W,H)}
+}
+// hrana schodů: k-tý stupeň je o kus níž než předchozí
+const pocet=()=>W<760?5:8;
+function schody(t,dy){const n=pocet(),r=H*.62/n,z=H+30-t*(H+r*n+60)+dy;g.beginPath();g.moveTo(-9,z);for(let k=0;k<n;k++){const yk=z+k*r;g.lineTo(W*k/n-(k?0:9),yk);g.lineTo(W*(k+1)/n+(k===n-1?9:0),yk)}}
+// koule a odlesky: každé zrcátko odráží paprsek, při otáčení odlesky jedou po obrazovce a u krajů zrychlují
+const Z=[];for(let i=1;i<15;i++){const f=-Math.PI/2+Math.PI*i/15,n=Math.max(6,Math.round(30*Math.cos(f)));for(let j=0;j<n;j++)Z.push({f,o:j/n*6.2832,w:3.1416/n,r:(Z.length*.618034)%1})}
+const skv={};function skvrna(c){if(skv[c])return skv[c];const k=document.createElement('canvas');k.width=k.height=64;const q=k.getContext('2d');q.fillStyle=c;q.shadowColor=c;q.shadowBlur=12;q.beginPath();(q.roundRect||q.rect).call(q,18,18,28,28,7);q.fill();q.shadowBlur=0;q.globalAlpha=.45;q.fillStyle='#fff';q.beginPath();(q.roundRect||q.rect).call(q,23,23,18,18,5);q.fill();return skv[c]=k}
+function koule(sil,po,pn,t){
+ const r=Math.min(W,H)*(W<760?.12:.13),kx=W*(W<760?.8:.84),ky=mix(-r*1.5,H*(W<760?.2:.27),ease(cl(sil))),R=Math.max(W,H)*.42;
+ g.globalCompositeOperation='lighter';
+ for(const z of Z){const a=z.o+rot,cf=Math.cos(z.f),dz=cf*Math.cos(a);if(dz<.13)continue;
+  let x=kx+cf*Math.sin(a)/dz*R,yy=ky+(Math.sin(z.f)+.12)/dz*R;if(x<-60||yy<-60||x>W+60||yy>H+60)continue;
+  const v=Math.min(2.6,.75/dz)*(W<760?26:40)*(.6+.6*z.r);
+  if(mys.s>.02){const ex=x-mys.x,ey=yy-mys.y,l=Math.hypot(ex,ey)||1,o=mys.s*110*Math.exp(-(l*l)/22000);x+=ex/l*o;yy+=ey/l*o}
+  const P=z.r<t?pn:po;g.globalAlpha=Math.min(1,sil)*(.4+.6*((z.r*7)%1))*(stop?1:.8+.2*Math.sin(cas*2+z.r*40));
+  const u=cf*Math.sin(a)*Math.sin(z.f)*.9,co=Math.cos(u)*D,si=Math.sin(u)*D;g.setTransform(co,si,-si,co,x*D,yy*D);g.drawImage(skvrna(P[Math.floor(z.r*31)%P.length]),-v*.8,-v/2,v*1.6,v)}
+ g.setTransform(D,0,0,D,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ if(ky<-r)return;
+ const kq=Math.min(D,1.5),k2=cas+t*9;if(Math.abs(k2-kCas)>.045||kC.r!==r||stop){kCas=k2;kC.r=r;kC.width=kC.height=Math.ceil((r*2+4)*kq);const G=kC.getContext('2d');G.setTransform(kq,0,0,kq,0,0);kresliKouli(G,r,r+2,r+2,po,pn,t)}
+ g.strokeStyle='#8a8494';g.lineWidth=2;g.beginPath();g.moveTo(kx,0);g.lineTo(kx,ky-r);g.stroke();g.drawImage(kC,kx-r-2,ky-r-2,r*2+4,r*2+4)}
+const kC=document.createElement('canvas');let kCas=-9;
+function kresliKouli(g,r,kx,ky,po,pn,t){
+ g.fillStyle='#08060c';g.beginPath();g.arc(kx,ky,r,0,7);g.fill();
+ const h=Math.PI/30*.86;
+ for(const z of Z){const a=z.o+rot,b=Math.cos(a);if(b<=.02)continue;const q=(f,o)=>[kx+r*Math.cos(f)*Math.sin(o),ky+r*Math.sin(f)];
+  const x=Math.cos(z.f)*Math.sin(a),yy=Math.sin(z.f),zz=Math.cos(z.f)*b;
+  const l1=Math.pow(cl(-.55*x-.6*yy+.58*zz),5),l2=Math.pow(cl(.75*x+.35*yy+.55*zz),4),jis=(Math.sin(z.r*90+rot*9)+1)/2;
+  g.fillStyle=(z.r<t?pn:po)[Math.floor(z.r*31)%po.length%pn.length];g.globalAlpha=cl(.1+.55*l2+.4*jis*zz);
+  const A=q(z.f-h,a-z.w*.88),B=q(z.f-h,a+z.w*.88),C=q(z.f+h,a+z.w*.88),E=q(z.f+h,a-z.w*.88);
+  g.beginPath();g.moveTo(...A);g.lineTo(...B);g.lineTo(...C);g.lineTo(...E);g.closePath();g.fill();
+  const s=l1*.95+(jis>.93?.5*zz:0);if(s>.04){g.fillStyle='#fff';g.globalAlpha=cl(s);g.fill()}}
+ g.globalAlpha=1}
+let zdroj='',cast=-1;
+function kresli(){
+ g.setTransform(D,0,0,D,0,0);
+ let k=0;while(k<S.length-1&&y+V>S[k+1].t+1)k++;
+ const s=S[k],o=S[Math.max(0,k-1)],t=k?cl((y+V-s.t)/V):1;
+ if(t<1){scena(o,k-1);
+  // stupně, které projíždějí před novou scénou
+  g.lineJoin='miter';g.strokeStyle=s.b1;for(let j=5;j>0;j--){schody(t,-j*j*H*.018*(1.4-t));g.globalAlpha=.5/j*Math.sin(Math.PI*t);g.lineWidth=1+4/j;g.stroke()}g.globalAlpha=1;
+  g.save();schody(t,0);g.lineTo(W+9,H+99);g.lineTo(-9,H+99);g.closePath();g.clip();scena(s,k);g.restore();
+  schody(t,0);g.globalAlpha=.25;g.lineWidth=16;g.stroke();g.globalAlpha=1;g.lineWidth=4;g.stroke();
+ }else scena(s,k);
+ const l=k?mix(o.lesk,s.lesk,ease(t)):0;if(l>.01)koule(l,o.pal,s.pal,t);
+ aberace(t>.5?k:Math.max(0,k-1));
+ for(const h of hs){const q=stop?1:cl((y+H*1.05-h.t)/Math.min(H*.62,Math.max(1,mx+H*1.05-h.t))),e=1-ease(q);if(h.e!==(h.e=e)){h.h.style.opacity=q<1?q*q:'';h.s.forEach((x,i)=>x.style.transform=e?`translateY(${(-(h.s.length-1-i)*e*Math.min(W*.045,30)).toFixed(1)}px)`:'')}}
+ const n=t>.5?k:Math.max(0,k-1),zz=S[n].film?'Video: '+zab.find(z=>vi.currentTime<z[0])[1]:S[n].z?'Foto: '+S[n].z:'';if(zz!==zdroj)$('#zd').textContent=zdroj=zz;
+ if(cast!==(cast=n)){document.documentElement.style.setProperty('--c',S[n].b1==='#ff2438'?'#ff4a58':S[n].b1);
+ document.querySelectorAll('header nav a').forEach((a,i)=>a.classList.toggle('tu',a.hash===S[n].e));
+ $('header').classList.toggle('on',n>0)}
+}
+let t0=0,id=0;
+let lichy=0;
+function krok(t){id=requestAnimationFrame(krok);
+ const sn=(t-tp)/1000;tp=t;if(sn<.2&&cas>3){pom=mix(pom,sn,.03);if(pom>.027){pom=.012;if(co.on&&jak>.6)jak*=.7;else if(Dm>1){Dm=Math.max(1,Math.min(D,Dm)*.75);rozmer()}}}
+ if(!zmena&&Math.abs(scrollY-y)<.3&&Math.abs(mys.c-mys.s)<.02&&Math.hypot(mys.x-co.x,mys.y-co.y)*mys.s<.5&&(zap<0||cas-zap>2.2)&&(lichy^=1))return;zmena=false; // v klidu stačí polovina snímků, šetří baterii
+ const dl=(t-t0)/1000,d=Math.min(.05,dl);t0=t;cas+=d;const m=y;y+=(scrollY-y)*(1-Math.exp(-Math.min(dl,.2)*9));if(Math.abs(scrollY-y)<.3)y=scrollY;
+ vr+=((y-m)/H*3-vr)*.15;rot+=d*.16+vr*.09;mys.s+=(mys.c-mys.s)*(1-Math.exp(-d*6));kresli()}
+const jed=()=>{cancelAnimationFrame(id);if(stop){y=scrollY;kresli()}else{t0=performance.now();id=requestAnimationFrame(krok)}};
+addEventListener('scroll',()=>{if(stop){y=scrollY;kresli()}},{passive:true});
+const b=$('#klid');b.onclick=()=>{stop=!stop;b.title=stop?'Spustit pohyb':'Zastavit pohyb';b.setAttribute('aria-label',b.title);b.querySelector('path').setAttribute('d',stop?'M5 3l12 7-12 7z':'M4 3h4v14H4zM12 3h4v14h-4z');jed();hraj()};
+const hraj=()=>{if(vidi&&!stop&&vi.src)vi.play().catch(()=>{});else vi.pause()};
+new IntersectionObserver((e,o)=>{if(!e.at(-1).isIntersecting)return;o.disconnect();const m=innerWidth/innerHeight<.8?'m':'d';plakat=new Image();plakat.onload=()=>{zmena=true;if(stop)kresli()};plakat.src=`video/pas-${m}.webp`;vi.src=`video/pas-${m}.mp4`;vi.preload='auto';hraj()},{rootMargin:'90% 0px'}).observe($('#klub'));
+new IntersectionObserver(e=>{vidi=e.at(-1).intersectionRatio>.01;hraj()},{threshold:[0,.02]}).observe($('#klub'));
+addEventListener('pointerdown',()=>{if(vi.paused)hraj()},{passive:true}); // úsporný režim telefonu dovolí přehrání až po dotyku
+// zarážky: kolečko, trackpad, klávesy i švihnutí prstem přejedou vždy na celou sousední sekci (bez skriptu zastoupí scroll-snap v CSS)
+const kde=()=>S.reduce((a,s,i)=>Math.abs(s.t-scrollY)<Math.abs(S[a].t-scrollY)?i:a,0),velke=()=>innerHeight>=560&&S.every(s=>s.v<innerHeight+90);
+let jizda=0,konec=0,posl=0,sila=0,cil=0;
+function jdi(i){i=cl(i,0,S.length-1);const od=scrollY,na=Math.min(S[i].t,mx),z=performance.now(),T=stop?1:Math.abs(na-od)>V*1.5?1000:720;cil=i;cancelAnimationFrame(jizda);if(Math.abs(na-od)<2){jizda=0;return}
+ const f=t=>{const p=cl((t-z)/T),e=p<.5?4*p*p*p:1-Math.pow(2-2*p,3)/2;scrollTo({top:mix(od,na,e),behavior:'instant'});if(p<1)jizda=requestAnimationFrame(f);else{jizda=0;konec=t}};jizda=requestAnimationFrame(f)}
+{document.documentElement.classList.add('kolo');
+ addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!velke())return;e.preventDefault();
+  const n=performance.now(),a=Math.abs(e.deltaY)*(e.deltaMode?30:1),novy=n-posl>160||a>sila*1.6+8||(a>=40&&a>=sila&&n-konec>250);posl=n;sila=a; // dojezd trackpadu slábne, nový pohyb ne
+  if(!jizda&&novy&&a>=3)jdi(kde()+Math.sign(e.deltaY))},{passive:false});
+ let cek=0;addEventListener('scroll',()=>{clearTimeout(cek);if(!jizda&&velke())cek=setTimeout(()=>{if(!jizda)jdi(kde())},220)},{passive:true});
+ addEventListener('mousedown',()=>clearTimeout(cek));
+ let dx=0,dy=0,osa=0,hot=false; // osa: 0 neznámá, 1 svisle, 2 vodorovně (galerie) nebo přiblížení dvěma prsty
+ addEventListener('touchstart',e=>{const t=e.touches[0];dx=t.clientX;dy=t.clientY;osa=e.touches.length>1||(window.visualViewport&&visualViewport.scale>1.05)?2:0;hot=false},{passive:true});
+ addEventListener('touchmove',e=>{if(osa===2||!velke())return;const t=e.touches[0],x=t.clientX-dx,v=t.clientY-dy;
+  if(!osa){if(Math.hypot(x,v)<3)return;if(e.touches.length>1||Math.abs(x)>Math.abs(v)||(v>0&&scrollY<2&&!jizda)){osa=2;return}osa=1}
+  if(e.cancelable)e.preventDefault();if(!hot&&!jizda&&Math.abs(v)>24){hot=true;jdi(kde()-Math.sign(v))}},{passive:false})}
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||!velke())return;const k=e.key,m=k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey)?1:k==='ArrowUp'||k==='PageUp'||k===' '?-1:k==='Home'?-9:k==='End'?9:0;
+ if(!m||(k===' '&&e.target.closest('button,a')))return;e.preventDefault();if(!e.repeat||!jizda)jdi((jizda?cil:kde())+m)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!velke())return;const i=S.findIndex(s=>s.e===a.hash);if(i<0)return;e.preventDefault();history.replaceState(null,'',a.hash);jdi(i)});
+let sir=0;const ro=new ResizeObserver(rozmer);ro.observe(document.body);addEventListener('resize',()=>{const i=kde();rozmer();if(innerWidth!==sir&&velke()){sir=innerWidth;scrollTo({top:S[i].t,behavior:'instant'})}});sir=innerWidth;
+if(document.fonts)document.fonts.ready.then(rozmer);
+rozmer();stahni(vchod);jed();
+}</script></body></html>
